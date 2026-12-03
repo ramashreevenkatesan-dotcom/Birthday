@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 19 — My Birthday Universe 🎀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Sparkles & Hearts Background -->
+    <div class="floating f1">♡</div>
+    <div class="floating f2">✦</div>
+    <div class="floating f3">♡</div>
+    <div class="floating f4">✧</div>
+    <div class="floating f5">♡</div>
+    <div class="floating f6">🌸</div>
+
+    <!-- Top Sticky Bar: Live Countdown & Progress Indicator -->
+    <header class="top-bar-container">
+        <div class="top-bar-inner">
+            <div class="countdown-box">
+                <span id="countdownTitle">🎂 Chapter 19 Countdown:</span>
+                <div class="countdown-badge">
+                    <span>⏳</span>
+                    <span id="countdownDigits" class="countdown-digits">Loading...</span>
+                </div>
+            </div>
+            <div class="progress-indicator">
+                <span id="progressText" class="progress-text">Page 1 of 9</span>
+                <div class="progress-bar-track">
+                    <div id="progressBarFill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Romantic Floating Background Music Player -->
+    <aside class="music-player-widget" aria-label="Romantic Birthday Music Player">
+        <!-- Local audio file in assets/music/ with fallback to audio synth -->
+        <audio id="localAudioPlayer" src="assets/music/romantic-birthday-melody.wav" preload="auto" loop></audio>
+
+        <button type="button" id="musicToggleBtn" class="music-toggle-btn"
+            title="Turn Romantic Music ON / OFF" aria-label="Play or Pause Romantic Music">▶</button>
+        <div class="music-info">
+            <div class="music-status-line">
+                <span id="musicTitle" class="music-title">Play Romantic Music ♫</span>
+                <span id="musicBadge" class="music-badge">Romantic Melody</span>
+            </div>
+            <div class="music-controls-row">
+                <span style="font-size: 11px; color: var(--rose-pink);">🔈</span>
+                <input type="range" id="musicVolume" class="music-vol" min="0" max="1" step="0.05" value="0.35"
+                    title="Volume Control" aria-label="Music Volume">
+                <span style="font-size: 11px; color: var(--rose-pink);">🔊</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================
+         PAGE 1: ORIGINAL HOME PAGE (EXACT PRESERVATION OF SAVE.HTML)
+         ======================================================== -->
+    <main id="page-1" class="page-section active">
+        <div class="home-container">
+            <div class="birthday-icon">
+                🎂
+            </div>
+
+            <h1>It's My Birthday</h1>
+
+            <div class="line"></div>
+
+            <p class="intro">
+                This year, I don't want a gift...
+            </p>
+
+            <h2>
+                I want to know
+                <br>
+                <span>how you see me.</span>
+            </h2>
+
+            <div class="quote-box">
+                <p>
+                    “Some memories are not made by moments,
+                    but by the people who make those moments special.”
+                </p>
+            </div>
+
+            <p class="small-text">
+                Take a little time and tell me what I mean to you. ❤️
+            </p>
+
+            <p class="quote-small">
+                “Your words may become one of my favourite birthday memories.”
+            </p>
+
+            <div class="start-card">
+                <p class="card-title">
+                    Before we begin... 💌
+                </p>
+                <!-- Connected button to Page 2 (Welcome Page) -->
+                <button type="button" class="btn-primary" onclick="startBirthday()">
+                    Enter My Birthday World
+                    <span>→</span>
+                </button>
+            </div>
+
+            <p class="bottom-text">
+                No right answers. Just your honest words. ❤️
+            </p>
+        </div>
+    </main>
+
+    <!-- ========================================================
+         PAGE 2: WELCOME / VISITOR DETAILS PAGE 💗
+         ======================================================== -->
+    <section id="page-2" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 2 of 9</span>
+                <h2 class="page-title">Welcome to My Birthday World 💗</h2>
+                <p class="page-subtitle">Before we begin, tell me a little about yourself.</p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card welcome-card">
+                    <div style="font-size: 45px; text-align: center; margin-bottom: 15px;">🎀 ✨ 💌</div>
+
+                    <label class="question-label" for="visitor_name">
+                        <span class="q-icon">🌸</span>
+                        <span>Your Name <span class="required-star">*</span></span>
+                    </label>
+                    <input type="text" id="visitor_name" data-key="visitor_name" class="req-field"
+                        placeholder="Enter your name..." autocomplete="name" required>
+
+                    <label class="question-label" for="relationship" style="margin-top: 22px;">
+                        <span class="q-icon">💞</span>
+                        <span>Your Relationship with Me <span class="required-star">*</span></span>
+                    </label>
+                    <select id="relationship" data-key="relationship" class="req-field" required>
+                        <option value="">Choose your relationship...</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Best Friend">Best Friend</option>
+                        <option value="Family">Family</option>
+                        <option value="College Friend">College Friend</option>
+                        <option value="Classmate">Classmate</option>
+                        <option value="Special Person">Special Person</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <div id="validation-p2" class="validation-warning" style="display: none;">
+                        ⚠️ Please enter your name and select your relationship with me to continue! 💕
+                    </div>
+                    <p id="hint-p2" class="field-hint"></p>
+
+                    <div class="nav-buttons-bar" style="margin-top: 24px;">
+                        <button type="button" class="btn-secondary" onclick="prevPage()">← Back to Home</button>
+                        <button type="button" id="btn-next-2" class="btn-primary" onclick="nextPage()" disabled>Let's
+                            Begin 💌 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 3: THE HEART PAGE ❤️ (5 REQUIRED QUESTIONS)
+         ======================================================== -->
+    <section id="page-3" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 3 of 9</span>
+                <h2 class="page-title">A Little Place in My Heart ❤️</h2>
+                <p class="page-subtitle">Your honest thoughts mean the world to me. Please answer all 5 questions to
+                    continue.</p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card">
+                    <label class="question-label" for="heart_firstImpression">
+                        <span class="q-icon">🌸</span>
+                        <span>1. What was your first impression of me? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="heart_firstImpression" data-key="heart_firstImpression" class="req-field"
+                        placeholder="Write what you initially thought when we first crossed paths..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="heart_genuinelyLike">
+                        <span class="q-icon">💖</span>
+                        <span>2. What is one thing you genuinely like about me? <span
+                                class="required-star">*</span></span>
+                    </label>
+                    <textarea id="heart_genuinelyLike" data-key="heart_genuinelyLike" class="req-field"
+                        placeholder="A little quirk, a trait, or something you appreciate..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="heart_madeYouSmile">
+                        <span class="q-icon">😊</span>
+                        <span>3. When was the last time I made you smile? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="heart_madeYouSmile" data-key="heart_madeYouSmile" class="req-field"
+                        placeholder="Tell me about a conversation, joke or moment that brightened your day..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="heart_differentFromOthers">
+                        <span class="q-icon">✨</span>
+                        <span>4. What makes me different from others? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="heart_differentFromOthers" data-key="heart_differentFromOthers" class="req-field"
+                        placeholder="In your eyes, what makes me uniquely me?"></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="heart_threeWords">
+                        <span class="q-icon">🌷</span>
+                        <span>5. Describe me in three words. <span class="required-star">*</span></span>
+                    </label>
+                    <input type="text" id="heart_threeWords" data-key="heart_threeWords" class="req-field"
+                        placeholder="e.g. Caring, Bright, Resilient">
+                </div>
+            </div>
+
+            <div id="validation-p3" class="validation-warning" style="display: none;">
+                ⚠️ Please answer all 5 questions on this page before moving forward! 💕
+            </div>
+            <p id="hint-p3" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-3" class="btn-primary" onclick="nextPage()" disabled>Continue to
+                    Memory Lane →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 4: MEMORY LANE 📸 (4 REQUIRED QUESTIONS)
+         ======================================================== -->
+    <section id="page-4" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 4 of 9</span>
+                <h2 class="page-title">Our Little Collection of Memories 📸</h2>
+                <p class="page-subtitle">Every little shared moment is a Polaroid tucked into the scrapbook of my heart.
+                </p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card polaroid-frame">
+                    <span class="scrapbook-badge">Memory Polaroid #1</span>
+                    <label class="question-label" for="memory_favourite">
+                        <span class="q-icon">📷</span>
+                        <span>1. What is your favourite memory with me? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="memory_favourite" data-key="memory_favourite" class="req-field"
+                        placeholder="A day we spent, a late night chat, an adventure, or simple quiet time..."></textarea>
+                </div>
+
+                <div class="diary-card polaroid-frame">
+                    <span class="scrapbook-badge">Memory Polaroid #2</span>
+                    <label class="question-label" for="memory_relive">
+                        <span class="q-icon">⏳</span>
+                        <span>2. Which moment would you love to relive? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="memory_relive" data-key="memory_relive" class="req-field"
+                        placeholder="If we could turn back time for just one afternoon or evening..."></textarea>
+                </div>
+
+                <div class="diary-card polaroid-frame">
+                    <span class="scrapbook-badge">Memory Polaroid #3</span>
+                    <label class="question-label" for="memory_unexpectedlyHappy">
+                        <span class="q-icon">🌻</span>
+                        <span>3. Have I ever made you unexpectedly happy? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="memory_unexpectedlyHappy" data-key="memory_unexpectedlyHappy" class="req-field"
+                        placeholder="A little surprise, a comforting word, or just being there..."></textarea>
+                </div>
+
+                <div class="diary-card polaroid-frame">
+                    <span class="scrapbook-badge">Memory Polaroid #4</span>
+                    <label class="question-label" for="memory_unforgettable">
+                        <span class="q-icon">💫</span>
+                        <span>4. What is one unforgettable moment we shared? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="memory_unforgettable" data-key="memory_unforgettable" class="req-field"
+                        placeholder="Something that will always make you look back and smile..."></textarea>
+                </div>
+            </div>
+
+            <div id="validation-p4" class="validation-warning" style="display: none;">
+                ⚠️ Please share your memories in all 4 questions above before proceeding! 💕
+            </div>
+            <p id="hint-p4" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-4" class="btn-primary" onclick="nextPage()" disabled>How You See Me
+                    →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 5: HOW YOU SEE ME 🦋 (5 REQUIRED QUESTIONS)
+         ======================================================== -->
+    <section id="page-5" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 5 of 9</span>
+                <h2 class="page-title">Tell Me How You See Me 🦋</h2>
+                <p class="page-subtitle">Sometimes others see parts of us we never notice ourselves.</p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card">
+                    <label class="question-label" for="see_strongestQuality">
+                        <span class="q-icon">🌟</span>
+                        <span>1. What is my strongest quality? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="see_strongestQuality" data-key="see_strongestQuality" class="req-field"
+                        placeholder="My strength, kindness, determination, humor, or patience..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="see_emotionalPractical">
+                        <span class="q-icon">⚖️</span>
+                        <span>2. Am I more emotional or practical? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="see_emotionalPractical" data-key="see_emotionalPractical" class="req-field"
+                        placeholder="How do you see me handling life's ups and downs?"></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="see_behindSmile">
+                        <span class="q-icon">💭</span>
+                        <span>3. What do you think I hide behind my smile? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="see_behindSmile" data-key="see_behindSmile" class="req-field"
+                        placeholder="Your perceptive thoughts..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="see_neverChange">
+                        <span class="q-icon">💎</span>
+                        <span>4. What is something I should never change? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="see_neverChange" data-key="see_neverChange" class="req-field"
+                        placeholder="The piece of me you always want to stay the same..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="see_oneImprovement">
+                        <span class="q-icon">🌱</span>
+                        <span>5. What is one thing I should improve? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="see_oneImprovement" data-key="see_oneImprovement" class="req-field"
+                        placeholder="Gentle advice as I step into 19 years old..."></textarea>
+                </div>
+            </div>
+
+            <div id="validation-p5" class="validation-warning" style="display: none;">
+                ⚠️ Please complete all 5 questions on this page before moving forward! 💕
+            </div>
+            <p id="hint-p5" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-5" class="btn-primary" onclick="nextPage()" disabled>Our Relationship
+                    →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 6: OUR RELATIONSHIP 💞 (5 REQUIRED QUESTIONS)
+         ======================================================== -->
+    <section id="page-6" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 6 of 9</span>
+                <h2 class="page-title">What Does Our Bond Mean to You? 💞</h2>
+                <p class="page-subtitle">Every connection in my life holds its own warmth and significance.</p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card">
+                    <label class="question-label" for="bond_meaning">
+                        <span class="q-icon">🤝</span>
+                        <span>1. What does our bond mean to you? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="bond_meaning" data-key="bond_meaning" class="req-field"
+                        placeholder="In your own words, what place do I hold in your world?"></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="bond_comfortable">
+                        <span class="q-icon">🕊️</span>
+                        <span>2. Do you feel comfortable being yourself around me? <span
+                                class="required-star">*</span></span>
+                    </label>
+                    <textarea id="bond_comfortable" data-key="bond_comfortable" class="req-field"
+                        placeholder="Can you be completely you when we talk or hang out?"></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="bond_wishDidTogether">
+                        <span class="q-icon">☕</span>
+                        <span>3. What is one thing you wish we did together? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="bond_wishDidTogether" data-key="bond_wishDidTogether" class="req-field"
+                        placeholder="A trip, a coffee hangout, working on a project, or just relaxing..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="bond_neverLose">
+                        <span class="q-icon">🎀</span>
+                        <span>4. What should we never lose about our bond? <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="bond_neverLose" data-key="bond_neverLose" class="req-field"
+                        placeholder="The trust, laughter, openness, or shared memories..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="bond_alwaysWantedToTell">
+                        <span class="q-icon">💌</span>
+                        <span>5. What is something you have always wanted to tell me? <span
+                                class="required-star">*</span></span>
+                    </label>
+                    <textarea id="bond_alwaysWantedToTell" data-key="bond_alwaysWantedToTell" class="req-field"
+                        placeholder="Something you never quite got the chance to say out loud..."></textarea>
+                </div>
+            </div>
+
+            <div id="validation-p6" class="validation-warning" style="display: none;">
+                ⚠️ Please answer all 5 bond questions to proceed! 💕
+            </div>
+            <p id="hint-p6" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-6" class="btn-primary" onclick="nextPage()" disabled>Let's Have Fun
+                    →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 7: JUST FOR FUN 🎀 (5 REQUIRED QUESTIONS)
+         ======================================================== -->
+    <section id="page-7" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 7 of 9</span>
+                <h2 class="page-title">Let's Have Some Fun! 🎀</h2>
+                <p class="page-subtitle">Light-hearted, playful questions to add a splash of joy to my birthday diary!
+                </p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="diary-card">
+                    <label class="question-label">
+                        <span class="q-icon">🎨</span>
+                        <span>1. Which colour represents my personality? <span class="required-star">*</span></span>
+                    </label>
+                    <input type="hidden" id="fun_color" data-key="fun_color" class="req-field" value="">
+                    <div class="fun-choice-grid">
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_color" data-value="Blush Pink 🌸">Blush Pink 🌸</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_color" data-value="Golden Yellow ☀️">Golden Yellow ☀️</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_color" data-value="Ocean Blue 🌊">Ocean Blue 🌊</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_color" data-value="Lavender Purple 💜">Lavender Purple 💜</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_color" data-value="Emerald Green 🌿">Emerald Green 🌿</div>
+                    </div>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="fun_song">
+                        <span class="q-icon">🎵</span>
+                        <span>2. Which song reminds you of me? <span class="required-star">*</span></span>
+                    </label>
+                    <input type="text" id="fun_song" data-key="fun_song" class="req-field"
+                        placeholder="A song, track, or melody that brings me to mind...">
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="fun_movieCharacter">
+                        <span class="q-icon">🎬</span>
+                        <span>3. If I were a movie character, who would I be? <span
+                                class="required-star">*</span></span>
+                    </label>
+                    <input type="text" id="fun_movieCharacter" data-key="fun_movieCharacter" class="req-field"
+                        placeholder="Who matches my vibe or energy?">
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="fun_nickname">
+                        <span class="q-icon">🧸</span>
+                        <span>4. Give me a funny nickname. <span class="required-star">*</span></span>
+                    </label>
+                    <input type="text" id="fun_nickname" data-key="fun_nickname" class="req-field"
+                        placeholder="What's a sweet or hilarious nickname for me?">
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label">
+                        <span class="q-icon">✨</span>
+                        <span>5. What would you choose for a day with me? <span class="required-star">*</span></span>
+                    </label>
+                    <input type="hidden" id="fun_dayChoice" data-key="fun_dayChoice" class="req-field" value="">
+                    <div class="fun-choice-grid">
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_dayChoice" data-value="Shopping 🛍️">Shopping 🛍️</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_dayChoice" data-value="Travelling ✈️">Travelling ✈️</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_dayChoice" data-value="Watching movies 🍿">Watching movies 🍿</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_dayChoice" data-value="Eating together 🍕">Eating together 🍕</div>
+                        <div class="fun-option" role="button" tabindex="0" data-key="fun_dayChoice" data-value="Just talking ☕">Just talking ☕</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="validation-p7" class="validation-warning" style="display: none;">
+                ⚠️ Please select choices and answer all 5 fun questions above! 💕
+            </div>
+            <p id="hint-p7" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-7" class="btn-primary" onclick="nextPage()" disabled>Write a Letter
+                    →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 8: A LETTER FOR MY 19TH BIRTHDAY 💌 (REQUIRED LETTER & WISHES)
+         ======================================================== -->
+    <section id="page-8" class="page-section">
+        <div class="content-container">
+            <div class="page-header">
+                <span class="page-badge">Chapter 19 • Page 8 of 9</span>
+                <h2 class="page-title">A Letter I'll Treasure Forever 💌</h2>
+                <p class="page-subtitle">Pour your heart into this digital envelope. I will read and cherish every word.
+                </p>
+            </div>
+
+            <div class="cards-stack">
+                <div class="letter-envelope">
+                    <label class="question-label" for="letter_body" style="margin-bottom: 8px;">
+                        <span class="q-icon">📜</span>
+                        <span>Your Personal Letter for Chapter 19: <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="letter_body" data-key="letter_body" class="letter-textarea req-field"
+                        placeholder="Dear Ramashree, as you turn 19 on December 5, 2026..."></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="letter_wishes">
+                        <span class="q-icon">🎂</span>
+                        <span>Birthday Wishes & Blessings: <span class="required-star">*</span></span>
+                    </label>
+                    <textarea id="letter_wishes" data-key="letter_wishes" class="req-field"
+                        placeholder="What are your warmest wishes for my 19th year ahead?"></textarea>
+                </div>
+
+                <div class="diary-card">
+                    <label class="question-label" for="letter_anythingElse">
+                        <span class="q-icon">🌷</span>
+                        <span>Anything else you want to tell me? (Optional)</span>
+                    </label>
+                    <input type="text" id="letter_anythingElse" data-key="letter_anythingElse"
+                        placeholder="Any final thoughts, memories, secrets, or advice...">
+                </div>
+            </div>
+
+            <div class="consent-notice">
+                ℹ️ <strong>Privacy & Delivery Notice:</strong> When you submit, your responses will be delivered
+                directly to Ramashree's personal Gmail (<strong>vrama1226@gmail.com</strong>) and saved in her Google
+                Sheet database. Your answers remain strictly private and will never be shared publicly.
+            </div>
+
+            <div id="validation-p8" class="validation-warning" style="display: none;">
+                ⚠️ Please write your personal letter and add your birthday wishes! 💕
+            </div>
+            <p id="hint-p8" class="field-hint"></p>
+
+            <div class="nav-buttons-bar">
+                <button type="button" class="btn-secondary" onclick="prevPage()">← Back</button>
+                <button type="button" id="btn-next-8" class="btn-primary" onclick="nextPage()" disabled>Review & Submit
+                    💌 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 9: THE THANK YOU & FINAL SURPRISE PAGE 🌷
+         ======================================================== -->
+    <section id="page-9" class="page-section">
+        <div class="content-container">
+            <div class="thankyou-box">
+                <div class="heart-celebration-icon">🌷</div>
+
+                <h2 class="thankyou-heading">Thank You for Being Part of My Chapter 19</h2>
+
+                <p class="thankyou-msg">
+                    “Thank you for taking the time to enter my little birthday universe. Every answer, every memory and
+                    every word you shared means more to me than you know. You have become a part of my Chapter 19, and
+                    I'll treasure these memories forever.”
+                </p>
+
+                <!-- Dynamic Submission Status Container -->
+                <div id="submissionStatusBox" class="submission-status-card">
+                    <strong>Preparing submission...</strong>
+                </div>
+
+                <!-- Hidden Secret Birthday Surprise Reveal (Unlocked only after confirmed submission) -->
+                <div id="surpriseSection" class="surprise-container" style="display: none;">
+                    <p style="font-size: 17px; color: var(--heading-main); margin-bottom: 12px; font-weight: bold;">
+                        🎁 A Special Surprise from the Birthday Girl!
+                    </p>
+                    <button type="button" id="unlockSurpriseBtn" class="btn-primary" onclick="unlockBirthdaySurprise()">
+                        Unlock the Birthday Surprise 💗
+                    </button>
+
+                    <div id="surpriseRevealedContainer" class="surprise-revealed">
+                        <div style="font-size: 45px; margin-bottom: 10px;">💌 🎀 ✨</div>
+                        <div class="surprise-letter-card">
+                            <h3>A Note from Ramashree 💖</h3>
+                            <p>
+                                Having you in my life is one of the sweetest blessings of Chapter 19. Whether we laugh
+                                every day or speak once in a while, your presence brings light and joy to my world.
+                            </p>
+                            <p>
+                                Thank you for being genuine, for sharing your memories, and for celebrating my 19th
+                                milestone with me. Let's make this year unforgettable together!
+                            </p>
+                            <p style="text-align: right; color: var(--rose-pink); font-weight: bold; margin-top: 15px;">
+                                — With all my love, Ramashree 🌸
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button type="button" class="btn-secondary" onclick="goToPage(1)">
+                        ← Return to First Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================
+         CONFIRMATION POPUP MODAL BEFORE FINAL SUBMISSION
+         ======================================================== -->
+    <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div style="font-size: 45px; margin-bottom: 12px;">💌</div>
+            <h3 id="modalTitle" class="modal-title">Ready to Send Your Words?</h3>
+            <p class="modal-text">
+                Dear <strong id="modalVisitorName">Special Friend</strong>, your answers and birthday wishes across all
+                pages are ready to be saved to Google Sheets and delivered directly to Ramashree's Gmail
+                (<strong>vrama1226@gmail.com</strong>)!
+            </p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeConfirmationModal()">Review Answers</button>
+                <button type="button" class="btn-primary" onclick="confirmAndSubmit()">Yes, Deliver It! 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Client Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

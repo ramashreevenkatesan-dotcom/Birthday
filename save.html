@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Birthday World 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="floating f1">♡</div>
+<div class="floating f2">✦</div>
+<div class="floating f3">♡</div>
+<div class="floating f4">✧</div>
+<div class="floating f5">♡</div>
+
+<div class="home-container">
+
+    <div class="birthday-icon">
+        🎂
+    </div>
+
+    <h1>It's My Birthday</h1>
+
+    <div class="line"></div>
+
+    <p class="intro">
+        This year, I don't want a gift...
+    </p>
+
+    <h2>
+        I want to know
+        <br>
+        <span>how you see me.</span>
+    </h2>
+
+    <div class="quote-box">
+
+        <p>
+            “Some memories are not made by moments,
+            but by the people who make those moments special.”
+        </p>
+
+    </div>
+
+    <p class="small-text">
+        Take a little time and tell me what I mean to you. ❤️
+    </p>
+
+    <p class="quote-small">
+        “Your words may become one of my favourite birthday memories.”
+    </p>
+
+
+    <div class="start-card">
+
+        <p class="card-title">
+            Before we begin... 💌
+        </p>
+        <button onclick="startBirthday()">
+            Enter My Birthday World
+            <span>→</span>
+        </button>
+
+    </div>
+
+
+    <p class="bottom-text">
+        No right answers. Just your honest words. ❤️
+    </p>
+
+</div>
+
+
+<script src="script.js"></script>
+
+<script>
+
+function startBirthday() {
+
+    const name =
+        document.getElementById("visitorName")
+        .value.trim();
+
+    const relationship =
+        document.getElementById("relationship")
+        .value;
+
+
+    if (name === "") {
+
+        alert("Please enter your name ❤️");
+
+        return;
+    }
+
+
+    if (relationship === "") {
+
+        alert("Please select how you know me ❤️");
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "visitorName",
+        name
+    );
+
+
+    localStorage.setItem(
+        "relationship",
+        relationship
+    );
+
+
+    window.location.href =
+        "question.html";
+}
+
+</script>
+
+</body>
+</html>
+
